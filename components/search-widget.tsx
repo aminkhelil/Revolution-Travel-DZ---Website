@@ -1820,9 +1820,16 @@ function StaticSelectInput({
                             role="option"
                             id={`${listboxId}-option-${index}`}
                             aria-selected={isActive}
-                            onMouseDown={(event) => event.preventDefault()}
+                            onPointerDown={(event) => {
+                              event.preventDefault()
+                              handleSelect(option)
+                            }}
                             onMouseEnter={() => setActiveIndex(index)}
-                            onClick={() => handleSelect(option)}
+                            onClick={(event) => {
+                              if (event.detail === 0) {
+                                handleSelect(option)
+                              }
+                            }}
                             className={`flex w-full flex-col items-start gap-1 px-4 py-3 text-left transition-colors ${
                               isActive ? "bg-orange-50" : "hover:bg-orange-50"
                             }`}
