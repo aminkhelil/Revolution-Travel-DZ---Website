@@ -1,4 +1,5 @@
-import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react"
+import Link from "next/link"
+import { Facebook, Instagram } from "lucide-react"
 
 export default function Footer() {
   return (
@@ -8,9 +9,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12 md:mb-16">
           {/* Brand Section */}
           <div className="space-y-4">
-            <h3 className="text-xl md:text-2xl font-bold">CloudPilot</h3>
+            <h3 className="text-xl md:text-2xl font-bold">Revolution Travel</h3>
             <p className="text-primary-foreground/70 text-sm md:text-base leading-relaxed">
-              Discover the freedom of seamless travel with our smart booking platform designed Popular Destinations
+              Your IATA & Amadeus Certified Travel Agency in Algeria.
             </p>
 
             {/* Newsletter */}
@@ -33,28 +34,16 @@ export default function Footer() {
               <p className="text-sm font-medium">Follow us on</p>
               <div className="flex gap-3">
                 <a
-                  href="#"
+                  href="https://www.facebook.com/revolution.travel31/"
                   className="p-2 bg-primary-foreground/10 rounded hover:bg-primary-foreground/20 transition-colors"
                 >
                   <Facebook size={18} />
                 </a>
                 <a
-                  href="#"
+                  href="https://www.instagram.com/revolution.travel31/"
                   className="p-2 bg-primary-foreground/10 rounded hover:bg-primary-foreground/20 transition-colors"
                 >
                   <Instagram size={18} />
-                </a>
-                <a
-                  href="#"
-                  className="p-2 bg-primary-foreground/10 rounded hover:bg-primary-foreground/20 transition-colors"
-                >
-                  <Linkedin size={18} />
-                </a>
-                <a
-                  href="#"
-                  className="p-2 bg-primary-foreground/10 rounded hover:bg-primary-foreground/20 transition-colors"
-                >
-                  <Twitter size={18} />
                 </a>
               </div>
             </div>
@@ -71,27 +60,12 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Plans
+                  Umrah
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-primary-foreground transition-colors">
                   Destinations
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
-                  About us
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Blog
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Download
                 </a>
               </li>
             </ul>
@@ -103,22 +77,22 @@ export default function Footer() {
             <ul className="space-y-2 text-sm md:text-base text-primary-foreground/70">
               <li>
                 <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Singapore
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
                   Qatar
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Malasiya
+                  Turkey
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Italy
+                  Saudi Arabia
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-primary-foreground transition-colors">
+                  UAE
                 </a>
               </li>
               <li>
@@ -135,28 +109,23 @@ export default function Footer() {
             <ul className="space-y-2 text-sm md:text-base text-primary-foreground/70">
               <li>
                 <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Customer Services
+                  Customer Support
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Deliver Devices
+                  Signup
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Faq's
-                </a>
+                <Link href="/terms" className="hover:text-primary-foreground transition-colors">
+                  Terms &amp; Conditions
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Refund Policy
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
-                  Website Terms of use
-                </a>
+                <Link href="/privacy" className="hover:text-primary-foreground transition-colors">
+                  Privacy Policy
+                </Link>
               </li>
             </ul>
           </div>
@@ -164,14 +133,14 @@ export default function Footer() {
 
         {/* Bottom Footer */}
         <div className="border-t border-primary-foreground/20 pt-8 md:pt-12 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/70">
-          <p>@2025 Singularity internet provider company</p>
+          <p>©2025 Revolution Travel</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-primary-foreground transition-colors">
-              Terms & Condition
-            </a>
-            <a href="#" className="hover:text-primary-foreground transition-colors">
+            <Link href="/terms" className="hover:text-primary-foreground transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/privacy" className="hover:text-primary-foreground transition-colors">
               Privacy Policy
-            </a>
+            </Link>
           </div>
         </div>
       </div>
