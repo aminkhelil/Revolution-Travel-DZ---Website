@@ -1,7 +1,15 @@
-import Navigation from "@/components/navigation"
-import Footer from "@/components/footer"
+import type { Metadata } from "next"
 
-const privacySections = [
+import Footer from "@/components/footer"
+import Navigation from "@/components/navigation"
+
+type Section = {
+  title: string
+  paragraphs: string[]
+}
+
+
+const privacySections: Section[] = [
   {
     title: "1. Information We Collect",
     paragraphs: [
@@ -44,6 +52,12 @@ const privacySections = [
   },
 ]
 
+export const metadata: Metadata = {
+  title: "Privacy Policy | Revolution Travel DZ",
+  description:
+    "Learn how Revolution Travel DZ protects your personal information throughout every step of the booking journey.",
+}
+
 export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-background">
@@ -81,4 +95,3 @@ export default function PrivacyPolicyPage() {
     </main>
   )
 }
-

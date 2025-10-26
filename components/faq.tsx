@@ -97,7 +97,7 @@ export default function FAQ() {
             asChild
             className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 md:px-8 py-2 md:py-3"
           >
-            <a href="mailto:res@revolutionstraveldz.com">Email Us</a>
+            <a href="mailto:res@revolutionstraveldz.com">Let's Chat Now</a>
           </Button>
         </div>
       </div>

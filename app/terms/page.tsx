@@ -1,11 +1,22 @@
-import Navigation from "@/components/navigation"
-import Footer from "@/components/footer"
+import type { Metadata } from "next"
 
-const termsSections = [
+import Footer from "@/components/footer"
+import Navigation from "@/components/navigation"
+
+type Section = {
+  title: string
+  paragraphs: string[]
+}
+
+
+const termsSections: Section[] = [
   {
     title: "1. Acceptance of Terms",
     paragraphs: [
-      "By booking travel services with Revolution Travel, you acknowledge that you have read, understood, and agree to be bound by these Terms & Conditions as well as any specific conditions communicated during the booking process.",
+      [
+        "By booking travel services with Revolution Travel, you acknowledge that you have read, understood, and agree to be bound",
+        "by these Terms & Conditions as well as any specific conditions communicated during the booking process.",
+      ].join(" "),
     ],
   },
   {
@@ -51,6 +62,12 @@ const termsSections = [
   },
 ]
 
+export const metadata: Metadata = {
+  title: "Terms & Conditions | Revolution Travel DZ",
+  description:
+    "Review the booking policies, cancellation rules, and customer responsibilities that guide every Revolution Travel DZ experience.",
+}
+
 export default function TermsPage() {
   return (
     <main className="min-h-screen bg-background">
@@ -88,4 +105,3 @@ export default function TermsPage() {
     </main>
   )
 }
-

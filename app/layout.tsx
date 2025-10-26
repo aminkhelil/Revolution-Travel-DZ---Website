@@ -1,15 +1,12 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'Revolution Travel DZ — Your IATA Certified Travel Agency',
+  description:
+    'Book flights, Umrah packages, and tailored itineraries across Algeria and beyond with Revolution Travel DZ.',
+  generator: 'Revolution Travel DZ',
 }
 
 export default function RootLayout({
