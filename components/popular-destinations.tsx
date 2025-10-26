@@ -41,7 +41,10 @@ const destinations: Destination[] = [
 
 export default function PopularDestinations() {
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-background">
+    <section
+      id="popular-destinations"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-background"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12 md:mb-16 space-y-4">
@@ -49,7 +52,7 @@ export default function PopularDestinations() {
             Popular Destinations
           </h2>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto">
-            Experience the world’s most inspiring cities with a travel partner. Whether you’re exploring Paris, relaxing in Dubai, or unwinding in Istanbul — we’ll make every moment effortless.
+            Experience any favorite destination with flexible travel planning.
           </p>
         </div>
 
