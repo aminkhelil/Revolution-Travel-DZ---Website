@@ -1,11 +1,16 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+
+  const handleNavigation = () => {
+    setIsOpen(false)
+  }
 
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border">
@@ -18,15 +23,15 @@ export default function Navigation() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
+            <Link href="/#home" className="text-foreground/70 hover:text-foreground transition-colors">
               Home
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
+            </Link>
+            <Link href="/#popular-destinations" className="text-foreground/70 hover:text-foreground transition-colors">
               Destination
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
+            </Link>
+            <Link href="/#umrah-packages" className="text-foreground/70 hover:text-foreground transition-colors">
               Umrah
-            </a>
+            </Link>
           </div>
 
           {/* Desktop Auth Buttons */}
@@ -46,15 +51,27 @@ export default function Navigation() {
         {/* Mobile Menu */}
         {isOpen && (
           <div className="md:hidden pb-4 space-y-3">
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
+            <Link
+              href="/#home"
+              onClick={handleNavigation}
+              className="block text-foreground/70 hover:text-foreground py-2"
+            >
               Home
-            </a>
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
+            </Link>
+            <Link
+              href="/#popular-destinations"
+              onClick={handleNavigation}
+              className="block text-foreground/70 hover:text-foreground py-2"
+            >
               Destination
-            </a>
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
+            </Link>
+            <Link
+              href="/#umrah-packages"
+              onClick={handleNavigation}
+              className="block text-foreground/70 hover:text-foreground py-2"
+            >
               Umrah
-            </a>
+            </Link>
             <div className="flex gap-2 pt-2">
               <Button variant="ghost" className="flex-1">
                 Sign In

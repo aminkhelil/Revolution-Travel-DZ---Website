@@ -33,13 +33,17 @@ export default function Footer() {
               <p className="text-sm font-medium">Follow us on</p>
               <div className="flex gap-3">
                 <a
-                  href="#"
+                  href="https://www.facebook.com/revolution.travel31/"
+                  target="_blank"
+                  rel="noreferrer"
                   className="p-2 bg-primary-foreground/10 rounded hover:bg-primary-foreground/20 transition-colors"
                 >
                   <Facebook size={18} />
                 </a>
                 <a
-                  href="#"
+                  href="https://www.instagram.com/revolution.travel31/"
+                  target="_blank"
+                  rel="noreferrer"
                   className="p-2 bg-primary-foreground/10 rounded hover:bg-primary-foreground/20 transition-colors"
                 >
                   <Instagram size={18} />
@@ -53,17 +57,17 @@ export default function Footer() {
             <h4 className="font-semibold text-base md:text-lg">Navigation</h4>
             <ul className="space-y-2 text-sm md:text-base text-primary-foreground/70">
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <a href="/#home" className="hover:text-primary-foreground transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <a href="/#umrah-packages" className="hover:text-primary-foreground transition-colors">
                   Umrah
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <a href="/#popular-destinations" className="hover:text-primary-foreground transition-colors">
                   Destinations
                 </a>
               </li>
@@ -124,10 +128,10 @@ export default function Footer() {
         <div className="border-t border-primary-foreground/20 pt-8 md:pt-12 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/70">
           <p>©2025 Revolution Travel</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-primary-foreground transition-colors">
-              Terms & Condition
+            <a href="/terms" className="hover:text-primary-foreground transition-colors">
+              Terms &amp; Conditions
             </a>
-            <a href="#" className="hover:text-primary-foreground transition-colors">
+            <a href="/privacy" className="hover:text-primary-foreground transition-colors">
               Privacy Policy
             </a>
           </div>
