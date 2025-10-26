@@ -18,6 +18,13 @@ type AirportOption = {
   code: string
 }
 
+type StaticOption = {
+  value: string
+  label: string
+  description?: string
+  keywords: string[]
+}
+
 type HotelDateRange = {
   checkIn: string
   checkOut: string
@@ -52,6 +59,28 @@ const PINNED_AIRPORTS: AirportOption[] = [
 ]
 
 const PINNED_CODES = new Set(PINNED_AIRPORTS.map((airport) => airport.code))
+
+const UMRAH_DEPARTURE_OPTIONS: StaticOption[] = PINNED_AIRPORTS.map((airport) => ({
+  value: airport.code,
+  label: `${airport.city}, ${airport.country} – ${airport.code}`,
+  description: airport.name,
+  keywords: [airport.city.toLowerCase(), airport.code.toLowerCase()],
+}))
+
+const TRAVEL_MONTH_OPTIONS: StaticOption[] = [
+  { value: "october", label: "October", keywords: ["october", "oct"] },
+  { value: "november", label: "November", keywords: ["november", "nov"] },
+  { value: "december", label: "December", keywords: ["december", "dec"] },
+]
+
+const PACKAGE_DESTINATION_OPTIONS: StaticOption[] = [
+  { value: "turkey", label: "Turkey", keywords: ["turkey", "ist", "istanbul"] },
+  { value: "saudi-arabia", label: "Saudi Arabia", keywords: ["saudi", "arabia", "ksa", "riyadh"] },
+  { value: "egypt", label: "Egypt", keywords: ["egypt", "cairo"] },
+  { value: "tunisia", label: "Tunisia", keywords: ["tunisia", "tunis"] },
+  { value: "qatar", label: "Qatar", keywords: ["qatar", "doh", "doha"] },
+  { value: "uae", label: "United Arab Emirates", keywords: ["uae", "emirates", "dubai", "abu dhabi"] },
+]
 
 function formatAirportDisplay(airport: AirportOption | null) {
   if (!airport) return ""
@@ -314,6 +343,10 @@ export default function SearchWidget() {
     return { checkIn: formatISODate(today), checkOut: formatISODate(tomorrow) }
   })
   const [roomsGuests, setRoomsGuests] = useState<RoomsGuestsCounts>({ rooms: 1, adults: 2, children: 0 })
+  const [umrahDepartureCity, setUmrahDepartureCity] = useState<StaticOption | null>(null)
+  const [umrahTravelMonth, setUmrahTravelMonth] = useState<StaticOption | null>(null)
+  const [packageDestination, setPackageDestination] = useState<StaticOption | null>(null)
+  const [packageTravelMonth, setPackageTravelMonth] = useState<StaticOption | null>(null)
 
   useEffect(() => {
     let isMounted = true
@@ -482,6 +515,42 @@ export default function SearchWidget() {
 
     console.log("Hotel search", payload)
   }, [hotelDateRange.checkIn, hotelDateRange.checkOut, hotelDestination, roomsGuests])
+
+  const isUmrahSearchReady = useMemo(() => {
+    return Boolean(umrahDepartureCity && umrahTravelMonth)
+  }, [umrahDepartureCity, umrahTravelMonth])
+
+  const handleUmrahSearch = useCallback(() => {
+    if (!umrahDepartureCity || !umrahTravelMonth) {
+      return
+    }
+
+    const payload = {
+      departureCity: umrahDepartureCity.value,
+      departureLabel: umrahDepartureCity.label,
+      travelMonth: umrahTravelMonth.value,
+    }
+
+    console.log("Umrah search", payload)
+  }, [umrahDepartureCity, umrahTravelMonth])
+
+  const isPackageSearchReady = useMemo(() => {
+    return Boolean(packageDestination && packageTravelMonth)
+  }, [packageDestination, packageTravelMonth])
+
+  const handlePackageSearch = useCallback(() => {
+    if (!packageDestination || !packageTravelMonth) {
+      return
+    }
+
+    const payload = {
+      destination: packageDestination.value,
+      destinationLabel: packageDestination.label,
+      travelMonth: packageTravelMonth.value,
+    }
+
+    console.log("Package search", payload)
+  }, [packageDestination, packageTravelMonth])
 
   const tripTypeOptions: Array<{ value: TripType; label: string }> = [
     { value: "one-way", label: "One-way" },
@@ -715,37 +784,33 @@ export default function SearchWidget() {
       case "umrah":
         return (
           <div className="w-full">
-            {/* Search Fields for Umrah */}
-            <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+            <div className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
               <div className="flex-1">
-                <input
-                  type="text"
+                <StaticSelectInput
+                  value={umrahDepartureCity}
+                  onSelect={setUmrahDepartureCity}
                   placeholder="Departure City"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  options={UMRAH_DEPARTURE_OPTIONS}
+                  ariaLabel="Departure city"
                 />
               </div>
-
               <div className="flex-1">
-                <input
-                  type="text"
-                  placeholder="Travel Dates"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                <StaticSelectInput
+                  value={umrahTravelMonth}
+                  onSelect={setUmrahTravelMonth}
+                  placeholder="Travel Month"
+                  options={TRAVEL_MONTH_OPTIONS}
+                  ariaLabel="Travel month"
                 />
               </div>
-
-              <div className="flex-1">
-                <input
-                  type="text"
-                  placeholder="Pilgrims"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
-                />
-              </div>
-
               <button
+                type="button"
+                onClick={handleUmrahSearch}
+                disabled={!isUmrahSearchReady}
                 style={{ backgroundColor: "var(--orange)" }}
-                className="px-6 py-3 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity flex-shrink-0 whitespace-nowrap"
+                className="w-full rounded-lg px-6 py-3 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto"
               >
-                Search
+                Search Umrah Packages
               </button>
             </div>
           </div>
@@ -754,37 +819,33 @@ export default function SearchWidget() {
       case "packages":
         return (
           <div className="w-full">
-            {/* Search Fields for Packages */}
-            <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+            <div className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
               <div className="flex-1">
-                <input
-                  type="text"
+                <StaticSelectInput
+                  value={packageDestination}
+                  onSelect={setPackageDestination}
                   placeholder="Destination"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  options={PACKAGE_DESTINATION_OPTIONS}
+                  ariaLabel="Package destination"
                 />
               </div>
-
               <div className="flex-1">
-                <input
-                  type="text"
-                  placeholder="Travel Dates"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                <StaticSelectInput
+                  value={packageTravelMonth}
+                  onSelect={setPackageTravelMonth}
+                  placeholder="Travel Month"
+                  options={TRAVEL_MONTH_OPTIONS}
+                  ariaLabel="Travel month"
                 />
               </div>
-
-              <div className="flex-1">
-                <input
-                  type="text"
-                  placeholder="Travelers"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
-                />
-              </div>
-
               <button
+                type="button"
+                onClick={handlePackageSearch}
+                disabled={!isPackageSearchReady}
                 style={{ backgroundColor: "var(--orange)" }}
-                className="px-6 py-3 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity flex-shrink-0 whitespace-nowrap"
+                className="w-full rounded-lg px-6 py-3 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto"
               >
-                Search
+                Search Packages
               </button>
             </div>
           </div>
@@ -1557,6 +1618,238 @@ type CityAutocompleteInputProps = {
   placeholder: string
   getSuggestions: (query: string) => AirportOption[]
   ariaLabel?: string
+}
+
+type StaticSelectInputProps = {
+  value: StaticOption | null
+  onSelect: (option: StaticOption | null) => void
+  placeholder: string
+  options: StaticOption[]
+  ariaLabel?: string
+  className?: string
+}
+
+function StaticSelectInput({
+  value,
+  onSelect,
+  placeholder,
+  options,
+  ariaLabel,
+  className,
+}: StaticSelectInputProps) {
+  const [displayValue, setDisplayValue] = useState(value?.label ?? "")
+  const [filterValue, setFilterValue] = useState("")
+  const [isOpen, setIsOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(-1)
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  const listboxId = useId()
+  const position = usePopoverPosition(isOpen, containerRef, { minWidth: 260 })
+
+  useEffect(() => {
+    setDisplayValue(value?.label ?? "")
+    if (!isOpen) {
+      setFilterValue("")
+    }
+  }, [isOpen, value])
+
+  useEffect(() => {
+    if (!isOpen) {
+      setActiveIndex(-1)
+      return
+    }
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false)
+        inputRef.current?.blur()
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside)
+    document.addEventListener("keydown", handleEscape)
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+      document.removeEventListener("keydown", handleEscape)
+    }
+  }, [isOpen])
+
+  const tokens = useMemo(
+    () =>
+      filterValue
+        .trim()
+        .toLowerCase()
+        .split(/[\s,\/\-–]+/)
+        .filter(Boolean),
+    [filterValue]
+  )
+
+  const filteredOptions = useMemo(() => {
+    if (tokens.length === 0) {
+      return options
+    }
+
+    return options.filter((option) => {
+      const label = option.label.toLowerCase()
+      const description = option.description?.toLowerCase() ?? ""
+      return tokens.every((token) => {
+        if (label.includes(token) || description.includes(token)) {
+          return true
+        }
+
+        return option.keywords.some((keyword) => keyword.toLowerCase().includes(token))
+      })
+    })
+  }, [options, tokens])
+
+  useEffect(() => {
+    if (!isOpen) {
+      return
+    }
+
+    setActiveIndex((previous) => {
+      if (previous >= 0 && previous < filteredOptions.length) {
+        return previous
+      }
+      return filteredOptions.length > 0 ? 0 : -1
+    })
+  }, [filteredOptions, isOpen])
+
+  const handleSelect = useCallback(
+    (option: StaticOption) => {
+      setDisplayValue(option.label)
+      setFilterValue("")
+      onSelect(option)
+      setIsOpen(false)
+    },
+    [onSelect]
+  )
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault()
+      setIsOpen(true)
+      setActiveIndex((previous) => {
+        const nextIndex = previous + 1
+        if (nextIndex >= filteredOptions.length) {
+          return filteredOptions.length > 0 ? 0 : -1
+        }
+        return nextIndex
+      })
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault()
+      setIsOpen(true)
+      setActiveIndex((previous) => {
+        const nextIndex = previous - 1
+        if (nextIndex < 0) {
+          return filteredOptions.length > 0 ? filteredOptions.length - 1 : -1
+        }
+        return nextIndex
+      })
+    } else if (event.key === "Enter") {
+      if (isOpen && activeIndex >= 0 && activeIndex < filteredOptions.length) {
+        event.preventDefault()
+        handleSelect(filteredOptions[activeIndex])
+      }
+    }
+  }
+
+  return (
+    <div ref={containerRef} className={className ?? "w-full"}>
+      <div className="relative">
+        <input
+          ref={inputRef}
+          type="text"
+          role="combobox"
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? listboxId : undefined}
+          aria-activedescendant={isOpen && activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined}
+          aria-autocomplete="list"
+          aria-label={ariaLabel}
+          value={displayValue}
+          placeholder={placeholder}
+          onFocus={() => {
+            setIsOpen(true)
+            setFilterValue("")
+            setActiveIndex(-1)
+          }}
+          onClick={() => {
+            setIsOpen(true)
+          }}
+          onChange={(event) => {
+            const nextValue = event.target.value
+            setDisplayValue(nextValue)
+            setFilterValue(nextValue)
+            setIsOpen(true)
+            setActiveIndex(-1)
+
+            if (nextValue.trim() === "") {
+              onSelect(null)
+            }
+          }}
+          onKeyDown={handleKeyDown}
+          autoComplete="off"
+          className={`w-full rounded-lg border px-4 py-3 pr-10 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+            isOpen ? "border-orange-400 bg-orange-50 text-orange-600" : "border-gray-200 bg-white text-foreground"
+          } placeholder:text-muted-foreground`}
+        />
+        <ChevronDown className={`pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 transition-transform ${isOpen ? "rotate-180 text-orange-500" : "text-muted-foreground"}`} />
+      </div>
+
+      {isOpen && position &&
+        createPortal(
+          <>
+            <div className="fixed inset-0 z-[9998]" onClick={() => setIsOpen(false)} />
+            <div className="fixed z-[9999]" style={{ top: position.top, left: position.left, width: position.width }}>
+              <div className="max-h-64 overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-2xl">
+                {filteredOptions.length > 0 ? (
+                  <ul className="divide-y divide-gray-100" role="listbox" id={listboxId}>
+                    {filteredOptions.map((option, index) => {
+                      const isActive = index === activeIndex
+                      return (
+                        <li key={option.value}>
+                          <button
+                            type="button"
+                            role="option"
+                            id={`${listboxId}-option-${index}`}
+                            aria-selected={isActive}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onMouseEnter={() => setActiveIndex(index)}
+                            onClick={() => handleSelect(option)}
+                            className={`flex w-full flex-col items-start gap-1 px-4 py-3 text-left transition-colors ${
+                              isActive ? "bg-orange-50" : "hover:bg-orange-50"
+                            }`}
+                          >
+                            <span className="text-sm font-semibold text-foreground">
+                              {renderHighlightedText(option.label, tokens)}
+                            </span>
+                            {option.description && (
+                              <span className="text-xs text-muted-foreground">
+                                {renderHighlightedText(option.description, tokens)}
+                              </span>
+                            )}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                ) : (
+                  <div className="px-4 py-3 text-sm text-muted-foreground">No matches found</div>
+                )}
+              </div>
+            </div>
+          </>,
+          document.body
+        )}
+    </div>
+  )
 }
 
 function CityAutocompleteInput({ value, onSelect, placeholder, getSuggestions, ariaLabel }: CityAutocompleteInputProps) {
