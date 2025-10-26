@@ -230,11 +230,13 @@ type PopoverPosition = {
 
 type PopoverOptions = {
   minWidth?: number
+  preferredWidth?: number
 }
 
 function usePopoverPosition(isOpen: boolean, triggerRef: RefObject<HTMLElement | null>, options?: PopoverOptions) {
   const [position, setPosition] = useState<PopoverPosition | null>(null)
   const minWidth = options?.minWidth ?? 0
+  const preferredWidth = options?.preferredWidth
 
   useLayoutEffect(() => {
     if (!isOpen || !triggerRef.current) {
@@ -251,10 +253,12 @@ function usePopoverPosition(isOpen: boolean, triggerRef: RefObject<HTMLElement |
       const rect = trigger.getBoundingClientRect()
       const viewportWidth = window.innerWidth
       const horizontalMargin = 16
-      const width = Math.min(
-        Math.max(rect.width, minWidth),
-        viewportWidth - horizontalMargin * 2
+      const targetWidth = Math.max(
+        rect.width,
+        minWidth,
+        preferredWidth ?? 0
       )
+      const width = Math.min(targetWidth, viewportWidth - horizontalMargin * 2)
       const maxLeft = Math.max(horizontalMargin, viewportWidth - width - horizontalMargin)
       const left = Math.min(Math.max(rect.left, horizontalMargin), maxLeft)
 
@@ -274,7 +278,7 @@ function usePopoverPosition(isOpen: boolean, triggerRef: RefObject<HTMLElement |
       window.removeEventListener("resize", updatePosition)
       window.removeEventListener("scroll", updatePosition, true)
     }
-  }, [isOpen, minWidth, triggerRef])
+  }, [isOpen, minWidth, preferredWidth, triggerRef])
 
   return position
 }
@@ -980,7 +984,7 @@ function RoomsGuestsSelector({ value, onChange, summary }: RoomsGuestsSelectorPr
 function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
   const [isOpen, setIsOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement | null>(null)
-  const position = usePopoverPosition(isOpen, triggerRef, { minWidth: 320 })
+  const position = usePopoverPosition(isOpen, triggerRef, { minWidth: 320, preferredWidth: 560 })
   const dayRefs = useRef<Map<string, HTMLButtonElement>>(new Map())
   const today = useMemo(() => startOfDay(new Date()), [])
   const [visibleMonth, setVisibleMonth] = useState(() => {
