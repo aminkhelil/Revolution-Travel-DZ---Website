@@ -4,7 +4,6 @@ import Partner from "@/components/partner"
 import UmrahPackages from "@/components/umrah-packages"
 import PopularDestinations from "@/components/popular-destinations"
 import FlightSearch from "@/components/flight-search"
-import AppDownload from "@/components/app-download"
 import FAQ from "@/components/faq"
 import Footer from "@/components/footer"
 
@@ -17,7 +16,6 @@ export default function Home() {
       <UmrahPackages />
       <PopularDestinations />
       <FlightSearch />
-      <AppDownload />
       <FAQ />
       <Footer />
     </main>
