@@ -642,7 +642,7 @@ function PassengerSelector({
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 right-0 z-30 mt-2 rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
+        <div className="absolute left-0 right-0 z-50 mt-2 rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
           <div className="space-y-4">
             {categories.map((category) => {
               const value = counts[category.key]
