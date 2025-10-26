@@ -13,45 +13,33 @@ interface FAQItem {
 const faqItems: FAQItem[] = [
   {
     id: 1,
-    question: "Q. What is CloudPilot Flight?",
+    question: "Q. What is Revolution Travel?",
     answer:
-      "CloudPilot Flight is a comprehensive travel booking platform that allows you to search, compare, and book flights from various airlines worldwide. We provide competitive prices and excellent customer service.",
+      "We’re an IATA-certified travel agency based in Oran and Algiers, trusted by thousands of travelers for flights, Umrah, and vacation packages worldwide.",
   },
   {
     id: 2,
     question: "Q. Can I book international flights through your agency?",
     answer:
-      "Yes, we offer both domestic and international flight bookings. Our platform covers flights to destinations across the globe with multiple airline options.",
+      "Yes — we specialize in global routes through our strategic partnership with Turkish Airlines and other major carriers.",
   },
   {
     id: 3,
-    question: "Q. How do I change or cancel my flight booking?",
+    question: "Q. Do you offer Umrah services?",
     answer:
-      "You can manage your bookings through your account dashboard. Depending on the airline and ticket type, you may be able to change or cancel your flight with applicable fees.",
+      "Absolutely. We’re a certified Umrah operator offering customized packages that include flights, hotels, and transfers in Saudi Arabia.",
   },
   {
     id: 4,
-    question: "Q. Do you offer travel insurance?",
+    question: "Q. How do I make changes to a booking?",
     answer:
-      "Yes, we offer comprehensive travel insurance options that can be added to your booking to protect your trip against unforeseen circumstances.",
+      "Simply contact our support team in Oran or Algiers — we’ll assist you with date changes, refunds, or flight updates.",
   },
   {
     id: 5,
-    question: "Q. Can I reserve a seat or choose a meal when booking?",
+    question: "Q. Do you offer travel insurance or group deals?",
     answer:
-      "During the booking process, you can select your preferred seat and meal options based on airline availability.",
-  },
-  {
-    id: 6,
-    question: "Q. How will I receive my tickets after booking?",
-    answer:
-      "Your e-tickets will be sent to your registered email address immediately after booking confirmation. You can also access them through your account dashboard.",
-  },
-  {
-    id: 7,
-    question: "Q. Do you offer group or corporate travel deals?",
-    answer:
-      "Yes, we offer special rates for group bookings and corporate travel. Please contact our corporate team for customized packages.",
+      "Yes, we partner with reliable insurance and corporate providers to keep you and your team protected worldwide.",
   },
 ]
 
@@ -71,8 +59,7 @@ export default function FAQ() {
             Frequently Asked Questions
           </h2>
           <p className="text-base md:text-lg text-foreground/70">
-            Our Frequently Asked Questions (FAQs) section is here to make your travel planning smooth and stress-free.
-            Whether you're booking
+            Your questions, answered — because smooth travel begins with clarity.
           </p>
         </div>
 
@@ -102,12 +89,12 @@ export default function FAQ() {
 
         {/* Still Have Questions Section */}
         <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-8 md:p-12 text-center space-y-4">
-          <h3 className="text-2xl md:text-3xl font-bold text-foreground">Still have questions ?</h3>
+          <h3 className="text-2xl md:text-3xl font-bold text-foreground">Still Have Questions ?</h3>
           <p className="text-foreground/70">
-            Discover the freedom of seamless travel with our smart booking platform designed Popular Destinations
+            Talk to our travel experts in Oran or Algiers today — and discover why frequent travelers trust Revolution Travel as their long-term partner in comfort and reliability.
           </p>
           <Button className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 md:px-8 py-2 md:py-3">
-            Let's Chat Now
+            Let’s Chat Now
           </Button>
         </div>
       </div>
