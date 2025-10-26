@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -13,20 +14,25 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <span className="text-xl md:text-2xl font-bold text-primary">Revolution Travel</span>
+            <Link href="/#home" className="text-xl md:text-2xl font-bold text-primary">
+              Revolution Travel
+            </Link>
           </div>
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
+            <Link href="/#home" className="text-foreground/70 hover:text-foreground transition-colors">
               Home
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
+            </Link>
+            <Link
+              href="/#popular-destinations"
+              className="text-foreground/70 hover:text-foreground transition-colors"
+            >
               Destination
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
+            </Link>
+            <Link href="/#umrah-packages" className="text-foreground/70 hover:text-foreground transition-colors">
               Umrah
-            </a>
+            </Link>
           </div>
 
           {/* Desktop Auth Buttons */}
@@ -46,15 +52,27 @@ export default function Navigation() {
         {/* Mobile Menu */}
         {isOpen && (
           <div className="md:hidden pb-4 space-y-3">
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
+            <Link
+              href="/#home"
+              className="block text-foreground/70 hover:text-foreground py-2"
+              onClick={() => setIsOpen(false)}
+            >
               Home
-            </a>
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
+            </Link>
+            <Link
+              href="/#popular-destinations"
+              className="block text-foreground/70 hover:text-foreground py-2"
+              onClick={() => setIsOpen(false)}
+            >
               Destination
-            </a>
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
+            </Link>
+            <Link
+              href="/#umrah-packages"
+              className="block text-foreground/70 hover:text-foreground py-2"
+              onClick={() => setIsOpen(false)}
+            >
               Umrah
-            </a>
+            </Link>
             <div className="flex gap-2 pt-2">
               <Button variant="ghost" className="flex-1">
                 Sign In

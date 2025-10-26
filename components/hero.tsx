@@ -4,7 +4,10 @@ import SearchWidget from "./search-widget"
 
 export default function Hero() {
   return (
-    <section className="hero-bg relative min-h-screen md:min-h-[90vh] flex items-center justify-center pt-12 md:pt-0">
+    <section
+      id="home"
+      className="hero-bg relative min-h-screen md:min-h-[90vh] flex items-center justify-center pt-12 md:pt-0"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col items-center justify-center text-center space-y-6 md:space-y-8">
           {/* Tagline */}
