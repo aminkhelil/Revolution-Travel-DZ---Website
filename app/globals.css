@@ -131,7 +131,8 @@
 .hero-bg {
   background: linear-gradient(135deg, #d4e8f0 0%, #b8dce8 100%);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  isolation: isolate;
 }
 
 .hero-bg::before {
