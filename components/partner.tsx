@@ -7,15 +7,15 @@ export default function Partner() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
           <div className="flex-1 space-y-4">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground text-balance">
-              Grow Your Business with CloudPilot
+              Your IATA Certified Travel Agency
             </h2>
             <p className="text-base md:text-lg text-foreground/70">
-              From seamless bookings to top-notch support, our clients share how we've helped make their travel dreams
+              Your trusted travel partner for effortless bookings, exclusive fares, and certified Umrah experiences.
             </p>
           </div>
           <div className="flex-shrink-0">
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 md:px-8 py-2 md:py-3 text-base md:text-lg">
-              Become a partner
+              Get in Touch
             </Button>
           </div>
         </div>

@@ -1,9 +1,6 @@
 "use client"
 
-import type { KeyboardEvent as ReactKeyboardEvent, RefObject } from "react"
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { createPortal } from "react-dom"
-import { ArrowRightLeft, ChevronDown, Minus, Plus, X } from "lucide-react"
+main
 
 import { FlightsIcon, HotelsIcon, PackagesIcon, UmrahIcon } from "./icons"
 

@@ -58,7 +58,7 @@ export default function UmrahPackages() {
             Latest Umrah Packages
           </h2>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto">
-            Discover our carefully curated Umrah packages designed to make your spiritual journey unforgettable
+            Experience peace of mind with our certified Umrah programs. From visa and flights to hotels in Makkah and Madinah — we handle every detail so you can focus on your spiritual journey.
           </p>
         </div>
 

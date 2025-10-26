@@ -19,7 +19,8 @@ export default function Hero() {
 
           {/* Subheading */}
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl">
-            Discover the freedom of seamless travel with our smart booking platform designed
+            Discover the freedom of seamless travel with an certified travel agency in Algeria.
+Comfort, convenience, and confidence in every journey.
           </p>
 
           {/* Search Bar */}
