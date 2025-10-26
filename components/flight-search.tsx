@@ -125,7 +125,8 @@ export default function FlightSearch() {
             Search Cheapest Flight By Destinations
           </h2>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto">
-            Looking to fly on a budget? Easily compare and search the cheapest flights by destination with our smar
+            Looking for great fares from Oran or Algiers?
+Compare, save, and book the best deals with our IATA-certified team and exclusive access to Turkish Airlines strategic rates.
           </p>
         </div>
 
