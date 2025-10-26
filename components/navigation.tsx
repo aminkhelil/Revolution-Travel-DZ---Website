@@ -13,7 +13,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <span className="text-xl md:text-2xl font-bold text-primary">CloudPilot</span>
+            <span className="text-xl md:text-2xl font-bold text-primary">Revolution Travel</span>
           </div>
 
           {/* Desktop Menu */}
@@ -22,19 +22,10 @@ export default function Navigation() {
               Home
             </a>
             <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
-              Flights
+              Destination
             </a>
             <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
-              Destinations
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
-              Deals
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
-              About Us
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-foreground transition-colors">
-              Support
+              Umrah
             </a>
           </div>
 
@@ -59,19 +50,10 @@ export default function Navigation() {
               Home
             </a>
             <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
-              Flights
+              Destination
             </a>
             <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
-              Destinations
-            </a>
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
-              Deals
-            </a>
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
-              About Us
-            </a>
-            <a href="#" className="block text-foreground/70 hover:text-foreground py-2">
-              Support
+              Umrah
             </a>
             <div className="flex gap-2 pt-2">
               <Button variant="ghost" className="flex-1">

@@ -1,7 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { Plane, Hotel, Package, Compass, ArrowRightLeft } from "lucide-react"
+import { ArrowRightLeft } from "lucide-react"
+
+import { FlightsIcon, HotelsIcon, PackagesIcon, UmrahIcon } from "./icons"
 
 type SearchTab = "flights" | "hotels" | "umrah" | "packages"
 
@@ -11,10 +13,10 @@ export default function SearchWidget() {
   const [baggage, setBaggage] = useState("0")
 
   const tabs = [
-    { id: "flights", label: "Flights", icon: Plane },
-    { id: "hotels", label: "Hotels", icon: Hotel },
-    { id: "umrah", label: "Umrah", icon: Compass },
-    { id: "packages", label: "Packages", icon: Package },
+    { id: "flights", label: "Flights", icon: FlightsIcon },
+    { id: "hotels", label: "Hotels", icon: HotelsIcon },
+    { id: "umrah", label: "Umrah", icon: UmrahIcon },
+    { id: "packages", label: "Packages", icon: PackagesIcon },
   ]
 
   const renderSearchForm = () => {
@@ -235,10 +237,14 @@ export default function SearchWidget() {
               }`}
             >
               <div
-                className={`p-2 rounded-lg transition-colors ${isActive ? "bg-orange-100" : "bg-gray-100"}`}
-                style={isActive ? { backgroundColor: "var(--orange)", opacity: 0.2 } : {}}
+                className={`p-2 rounded-lg transition-colors ${
+                  isActive ? "bg-orange-50" : "bg-gray-100"
+                }`}
               >
-                <Icon size={24} style={isActive ? { color: "var(--orange)" } : { color: "#6b7280" }} />
+                <Icon
+                  className="h-6 w-6"
+                  style={isActive ? { color: "var(--orange)" } : { color: "#6b7280" }}
+                />
               </div>
               <span className={`text-sm font-medium ${isActive ? "text-foreground" : "text-muted-foreground"}`}>
                 {tab.label}
