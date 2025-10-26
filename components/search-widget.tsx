@@ -25,9 +25,9 @@ type StaticOption = {
   keywords: string[]
 }
 
-type HotelDateRange = {
-  checkIn: string
-  checkOut: string
+type DateRangeValue = {
+  start: string
+  end: string
 }
 
 type RoomsGuestsCounts = {
@@ -159,9 +159,9 @@ function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
-function formatHotelRangeLabel(range: HotelDateRange) {
-  const checkInDate = parseISODate(range.checkIn)
-  const checkOutDate = parseISODate(range.checkOut)
+function formatDateRangeLabel(range: DateRangeValue) {
+  const checkInDate = parseISODate(range.start)
+  const checkOutDate = parseISODate(range.end)
   if (!checkInDate || !checkOutDate) {
     return ""
   }
@@ -332,15 +332,15 @@ export default function SearchWidget() {
   const [activeTab, setActiveTab] = useState<SearchTab>("flights")
   const [tripType, setTripType] = useState<TripType>("round-trip")
   const [legs, setLegs] = useState<FlightLeg[]>([createEmptyLeg()])
-  const [returnDate, setReturnDate] = useState("")
+  const [flightDateRange, setFlightDateRange] = useState<DateRangeValue>({ start: "", end: "" })
   const [airports, setAirports] = useState<AirportOption[]>([])
   const [passengers, setPassengers] = useState<PassengerCounts>({ adults: 1, children: 0, infants: 0 })
   const [cabinClass, setCabinClass] = useState<"economy" | "business" | "first">("economy")
   const [hotelDestination, setHotelDestination] = useState<AirportOption | null>(null)
-  const [hotelDateRange, setHotelDateRange] = useState<HotelDateRange>(() => {
+  const [hotelDateRange, setHotelDateRange] = useState<DateRangeValue>(() => {
     const today = startOfDay(new Date())
     const tomorrow = addDays(today, 1)
-    return { checkIn: formatISODate(today), checkOut: formatISODate(tomorrow) }
+    return { start: formatISODate(today), end: formatISODate(tomorrow) }
   })
   const [roomsGuests, setRoomsGuests] = useState<RoomsGuestsCounts>({ rooms: 1, adults: 2, children: 0 })
   const [umrahDepartureCity, setUmrahDepartureCity] = useState<StaticOption | null>(null)
@@ -388,9 +388,23 @@ export default function SearchWidget() {
     })
 
     if (tripType !== "round-trip") {
-      setReturnDate("")
+      setFlightDateRange((previous) => (previous.end ? { ...previous, end: "" } : previous))
     }
   }, [tripType])
+
+  useEffect(() => {
+    if (tripType === "multi-city") {
+      return
+    }
+
+    const start = legs[0]?.departureDate ?? ""
+    setFlightDateRange((previous) => {
+      if (previous.start === start) {
+        return previous
+      }
+      return { ...previous, start }
+    })
+  }, [legs, tripType])
 
   const mergedAirports = useMemo(() => {
     const map: Map<string, AirportOption> = new Map()
@@ -495,18 +509,18 @@ export default function SearchWidget() {
   }, [roomsGuests])
 
   const isHotelSearchReady = useMemo(() => {
-    return Boolean(hotelDestination && hotelDateRange.checkIn && hotelDateRange.checkOut)
-  }, [hotelDateRange.checkIn, hotelDateRange.checkOut, hotelDestination])
+    return Boolean(hotelDestination && hotelDateRange.start && hotelDateRange.end)
+  }, [hotelDateRange.end, hotelDateRange.start, hotelDestination])
 
   const handleHotelSearch = useCallback(() => {
-    if (!hotelDestination || !hotelDateRange.checkIn || !hotelDateRange.checkOut) {
+    if (!hotelDestination || !hotelDateRange.start || !hotelDateRange.end) {
       return
     }
 
     const payload = {
       destination: hotelDestination,
-      checkIn: hotelDateRange.checkIn,
-      checkOut: hotelDateRange.checkOut,
+      checkIn: hotelDateRange.start,
+      checkOut: hotelDateRange.end,
       rooms: roomsGuests.rooms,
       adults: roomsGuests.adults,
       children: roomsGuests.children,
@@ -514,7 +528,7 @@ export default function SearchWidget() {
     }
 
     console.log("Hotel search", payload)
-  }, [hotelDateRange.checkIn, hotelDateRange.checkOut, hotelDestination, roomsGuests])
+  }, [hotelDateRange.end, hotelDateRange.start, hotelDestination, roomsGuests])
 
   const isUmrahSearchReady = useMemo(() => {
     return Boolean(umrahDepartureCity && umrahTravelMonth)
@@ -592,6 +606,12 @@ export default function SearchWidget() {
       const [first, ...rest] = previous
       return [{ ...first, from: first.to, to: first.from }, ...rest]
     })
+  }
+
+  const handlePrimaryFlightDatesChange = (range: DateRangeValue) => {
+    const normalized = tripType === "round-trip" ? range : { start: range.start, end: "" }
+    setFlightDateRange(normalized)
+    updateLeg(0, { departureDate: normalized.start })
   }
 
   const renderSearchForm = () => {
@@ -695,21 +715,13 @@ export default function SearchWidget() {
                     getSuggestions={getAirportSuggestions}
                   />
                 </div>
-                <div className={`grid gap-3 ${tripType === "round-trip" ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-                  <input
-                    type="date"
-                    value={legs[0]?.departureDate ?? ""}
-                    onChange={(event) => updateLeg(0, { departureDate: event.target.value })}
-                    className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-orange-500"
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <DatePickerInput
+                    value={flightDateRange}
+                    onChange={handlePrimaryFlightDatesChange}
+                    mode={tripType === "round-trip" ? "range" : "single"}
+                    placeholder={tripType === "round-trip" ? "Select travel dates" : "Select departure date"}
                   />
-                  {tripType === "round-trip" && (
-                    <input
-                      type="date"
-                      value={returnDate}
-                      onChange={(event) => setReturnDate(event.target.value)}
-                      className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-orange-500"
-                    />
-                  )}
                   <PassengerSelector
                     className="w-full"
                     counts={passengers}
@@ -759,7 +771,7 @@ export default function SearchWidget() {
                 />
               </div>
               <div className="flex-1 min-w-0">
-                <HotelDateRangeInput value={hotelDateRange} onChange={setHotelDateRange} />
+                <DatePickerInput value={hotelDateRange} onChange={setHotelDateRange} mode="range" />
               </div>
               <div className="flex-1 min-w-0">
                 <RoomsGuestsSelector
@@ -907,9 +919,13 @@ type RoomsGuestsSelectorProps = {
   summary: string
 }
 
-type HotelDateRangeInputProps = {
-  value: HotelDateRange
-  onChange: (value: HotelDateRange) => void
+type DatePickerInputProps = {
+  value: DateRangeValue
+  onChange: (value: DateRangeValue) => void
+  mode?: "range" | "single"
+  placeholder?: string
+  doneLabel?: string
+  formatDisplayValue?: (value: DateRangeValue) => string
 }
 
 function RoomsGuestsSelector({ value, onChange, summary }: RoomsGuestsSelectorProps) {
@@ -1042,24 +1058,35 @@ function RoomsGuestsSelector({ value, onChange, summary }: RoomsGuestsSelectorPr
   )
 }
 
-function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
+function DatePickerInput({
+  value,
+  onChange,
+  mode = "range",
+  placeholder,
+  doneLabel = "Done",
+  formatDisplayValue,
+}: DatePickerInputProps) {
   const [isOpen, setIsOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement | null>(null)
-  const position = usePopoverPosition(isOpen, triggerRef, { minWidth: 320, preferredWidth: 560 })
+  const position = usePopoverPosition(
+    isOpen,
+    triggerRef,
+    mode === "range" ? { minWidth: 320, preferredWidth: 560 } : { minWidth: 280, preferredWidth: 320 }
+  )
   const dayRefs = useRef<Map<string, HTMLButtonElement>>(new Map())
   const today = useMemo(() => startOfDay(new Date()), [])
   const [visibleMonth, setVisibleMonth] = useState(() => {
-    const checkIn = parseISODate(value.checkIn)
-    return startOfMonth(checkIn ?? today)
+    const start = parseISODate(value.start)
+    return startOfMonth(start ?? today)
   })
   const [pendingStart, setPendingStart] = useState<string | null>(null)
   const [hoverDate, setHoverDate] = useState<string | null>(null)
-  const [activeDate, setActiveDate] = useState<string>(value.checkIn)
+  const [activeDate, setActiveDate] = useState<string>(value.start)
 
   useEffect(() => {
-    const checkIn = parseISODate(value.checkIn)
-    if (checkIn) {
-      const monthStart = startOfMonth(checkIn)
+    const start = parseISODate(value.start)
+    if (start) {
+      const monthStart = startOfMonth(start)
       setVisibleMonth((current) => {
         const endMonth = addMonths(current, 1)
         if (isBeforeMonth(monthStart, current) || isBeforeMonth(endMonth, monthStart)) {
@@ -1067,9 +1094,9 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
         }
         return current
       })
-      setActiveDate(value.checkIn)
+      setActiveDate(value.start)
     }
-  }, [value.checkIn])
+  }, [value.start])
 
   useEffect(() => {
     if (!isOpen) {
@@ -1107,6 +1134,10 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
   )
   const weekDayFormatter = useMemo(
     () => new Intl.DateTimeFormat(undefined, { weekday: "short" }),
+    []
+  )
+  const singleDateFormatter = useMemo(
+    () => new Intl.DateTimeFormat(undefined, { weekday: "short", month: "2-digit", day: "2-digit" }),
     []
   )
   const weekDayLabels = useMemo(() => {
@@ -1165,29 +1196,25 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
     })
   }, [monthFormatter, months, today])
 
-  const focusDay = useCallback((iso: string) => {
-    const node = dayRefs.current.get(iso)
-    if (node) {
-      node.focus()
-    } else {
-      requestAnimationFrame(() => {
-        const nextNode = dayRefs.current.get(iso)
-        if (nextNode) {
-          nextNode.focus()
-        }
-      })
-    }
-  }, [])
+  const focusDay = useCallback(
+    (iso: string) => {
+      const node = dayRefs.current.get(iso)
+      if (node) {
+        node.focus()
+      }
+    },
+    []
+  )
 
   useEffect(() => {
     if (!isOpen) {
       return
     }
-    const initial = pendingStart ?? activeDate ?? value.checkIn
+    const initial = pendingStart ?? activeDate ?? value.start
     if (initial) {
       focusDay(initial)
     }
-  }, [activeDate, focusDay, isOpen, pendingStart, value.checkIn])
+  }, [activeDate, focusDay, isOpen, pendingStart, value.start])
 
   const registerDayRef = useCallback((iso: string, node: HTMLButtonElement | null) => {
     if (!node) {
@@ -1197,25 +1224,39 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
     }
   }, [])
 
-  const committedStart = parseISODate(value.checkIn)
-  const committedEnd = parseISODate(value.checkOut)
+  const committedStart = parseISODate(value.start)
+  const committedEnd = parseISODate(value.end)
   const pendingStartDate = pendingStart ? parseISODate(pendingStart) : null
   const hoverDateObj = hoverDate ? parseISODate(hoverDate) : null
 
-  let highlightStart = pendingStartDate ?? committedStart
+  let highlightStart: Date | null = null
   let highlightEnd: Date | null = null
   let nights = 0
 
-  if (pendingStartDate && hoverDateObj && !isBeforeDay(hoverDateObj, pendingStartDate)) {
-    highlightEnd = hoverDateObj
-    nights = differenceInDays(hoverDateObj, pendingStartDate)
-  } else if (!pendingStartDate && committedStart && committedEnd) {
-    highlightEnd = committedEnd
-    nights = Math.max(0, differenceInDays(committedEnd, committedStart))
+  if (mode === "range") {
+    highlightStart = pendingStartDate ?? committedStart
+    if (pendingStartDate && hoverDateObj && !isBeforeDay(hoverDateObj, pendingStartDate)) {
+      highlightEnd = hoverDateObj
+      nights = differenceInDays(hoverDateObj, pendingStartDate)
+    } else if (!pendingStartDate && committedStart && committedEnd) {
+      highlightEnd = committedEnd
+      nights = Math.max(0, differenceInDays(committedEnd, committedStart))
+    }
+  } else {
+    highlightStart = committedStart
   }
 
   const handleSelectDate = (date: Date) => {
     const iso = formatISODate(date)
+
+    if (mode === "single") {
+      onChange({ start: iso, end: "" })
+      setPendingStart(null)
+      setHoverDate(null)
+      setIsOpen(false)
+      setActiveDate(iso)
+      return
+    }
 
     if (!pendingStart) {
       setPendingStart(iso)
@@ -1236,7 +1277,7 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
       return
     }
 
-    onChange({ checkIn: pendingStart, checkOut: iso })
+    onChange({ start: pendingStart, end: iso })
     setPendingStart(null)
     setHoverDate(null)
     setIsOpen(false)
@@ -1299,8 +1340,30 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
   const earliestMonth = startOfMonth(today)
   const canGoPrev = !isBeforeMonth(prevMonth, earliestMonth)
 
-  const displayValue = formatHotelRangeLabel(value) || "Select dates"
-  const nightsLabel = nights > 0 ? `${nights} night${nights > 1 ? "s" : ""}` : "Select dates"
+  const placeholderText = placeholder ?? (mode === "range" ? "Select dates" : "Select date")
+  const singleDisplay = useMemo(() => {
+    if (mode !== "single") {
+      return ""
+    }
+    const start = parseISODate(value.start)
+    return start ? singleDateFormatter.format(start) : ""
+  }, [mode, singleDateFormatter, value.start])
+
+  const displayValueRaw = formatDisplayValue
+    ? formatDisplayValue(value)
+    : mode === "range"
+      ? formatDateRangeLabel(value)
+      : singleDisplay
+
+  const displayValue = displayValueRaw || placeholderText
+  const nightsLabel =
+    mode === "range"
+      ? nights > 0
+        ? `${nights} night${nights > 1 ? "s" : ""}`
+        : placeholderText
+      : singleDisplay || placeholderText
+
+  const showDoneButton = mode === "range"
 
   return (
     <div className="relative">
@@ -1353,7 +1416,14 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
                   </button>
                 </div>
 
-                <div className="mt-4 grid gap-6 sm:grid-cols-2" onMouseLeave={() => setHoverDate(null)}>
+                <div
+                  className="mt-4 grid gap-6 sm:grid-cols-2"
+                  onMouseLeave={() => {
+                    if (mode === "range") {
+                      setHoverDate(null)
+                    }
+                  }}
+                >
                   {calendarMonths.map((monthData, index) => (
                     <div key={monthData.key} className={index === 1 ? "hidden sm:block" : "block"}>
                       <p className="text-sm font-semibold text-foreground sm:hidden">
@@ -1372,15 +1442,25 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
 
                           const isSelectedStart = highlightStart ? isSameDay(day.date, highlightStart) : false
                           const committedEndDate = pendingStart ? null : committedEnd
-                          const selectedEndReference = pendingStart ? highlightEnd : committedEndDate
+                          const selectedEndReference =
+                            mode === "range"
+                              ? pendingStart
+                                ? highlightEnd
+                                : committedEndDate
+                              : null
                           const isSelectedEnd = selectedEndReference ? isSameDay(day.date, selectedEndReference) : false
 
                           let isWithinRange = false
-                          if (highlightStart && highlightEnd && !isBeforeDay(highlightEnd, highlightStart)) {
+                          if (mode === "range" && highlightStart && highlightEnd && !isBeforeDay(highlightEnd, highlightStart)) {
                             const afterStart = !isBeforeDay(day.date, highlightStart)
                             const beforeEnd = !isBeforeDay(highlightEnd, day.date)
                             isWithinRange = afterStart && beforeEnd
-                          } else if (!pendingStart && committedStart && committedEnd) {
+                          } else if (
+                            mode === "range" &&
+                            !pendingStart &&
+                            committedStart &&
+                            committedEnd
+                          ) {
                             const afterStart = !isBeforeDay(day.date, committedStart)
                             const beforeEnd = !isBeforeDay(committedEnd, day.date)
                             isWithinRange = afterStart && beforeEnd
@@ -1413,13 +1493,13 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
                               className={classes.join(" ")}
                               onClick={() => !day.disabled && handleSelectDate(day.date)}
                               onMouseEnter={() => {
-                                if (pendingStart && !day.disabled) {
+                                if (mode === "range" && pendingStart && !day.disabled) {
                                   setHoverDate(iso)
                                 }
                               }}
                               onFocus={() => {
                                 setActiveDate(iso)
-                                if (pendingStart && !day.disabled) {
+                                if (mode === "range" && pendingStart && !day.disabled) {
                                   setHoverDate(iso)
                                 }
                               }}
@@ -1439,14 +1519,16 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
 
                 <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
                   <span className="text-sm text-muted-foreground">{nightsLabel}</span>
-                  <button
-                    type="button"
-                    onClick={() => setIsOpen(false)}
-                    style={{ backgroundColor: "var(--orange)" }}
-                    className="rounded-lg px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  >
-                    Done
-                  </button>
+                  {showDoneButton && (
+                    <button
+                      type="button"
+                      onClick={() => setIsOpen(false)}
+                      style={{ backgroundColor: "var(--orange)" }}
+                      className="rounded-lg px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    >
+                      {doneLabel}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -1456,7 +1538,6 @@ function HotelDateRangeInput({ value, onChange }: HotelDateRangeInputProps) {
     </div>
   )
 }
-
 type PassengerSelectorProps = {
   className?: string
   counts: PassengerCounts
