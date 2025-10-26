@@ -115,9 +115,10 @@ export default function SearchWidget() {
   }, [tripType])
 
   const mergedAirports = useMemo(() => {
-    const map = new Map<string, AirportOption>()
+    const map: Map<string, AirportOption> = new Map()
+    const combined = [...airports, ...PINNED_AIRPORTS]
 
-    [...airports, ...PINNED_AIRPORTS].forEach((airport) => {
+    combined.forEach((airport) => {
       if (!map.has(airport.code)) {
         map.set(airport.code, airport)
       }
@@ -127,7 +128,7 @@ export default function SearchWidget() {
   }, [airports])
 
   const mergedAirportMap = useMemo(() => {
-    const map = new Map<string, AirportOption>()
+    const map: Map<string, AirportOption> = new Map()
     mergedAirports.forEach((airport) => {
       map.set(airport.code, airport)
     })
