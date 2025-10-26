@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Plus, Minus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -93,8 +94,11 @@ export default function FAQ() {
           <p className="text-foreground/70">
             Talk to our travel experts in Oran or Algiers today — and discover why frequent travelers trust Revolution Travel as their long-term partner in comfort and reliability.
           </p>
-          <Button className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 md:px-8 py-2 md:py-3">
-            Let’s Chat Now
+          <Button
+            asChild
+            className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 md:px-8 py-2 md:py-3"
+          >
+            <Link href="mailto:res@revolutionstraveldz.com">Email Us</Link>
           </Button>
         </div>
       </div>
