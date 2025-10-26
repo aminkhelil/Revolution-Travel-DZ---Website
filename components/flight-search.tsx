@@ -117,16 +117,18 @@ export default function FlightSearch() {
   const filteredRoutes = flightRoutes.filter((r) => r.category === activeTab)
 
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-background">
+    <section
+      id="flight-search"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-background"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12 md:mb-16 space-y-4">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground text-balance">
-            Search Cheapest Flight By Destinations
+            Search Flights By Destination
           </h2>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto">
-            Looking for great fares from Oran or Algiers?
-Compare, save, and book the best deals with our IATA-certified team and exclusive access to Turkish Airlines strategic rates.
+            Easily compare and search the latest flights from Oran and Alger by destination.
           </p>
         </div>
 

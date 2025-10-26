@@ -4,12 +4,15 @@ import SearchWidget from "./search-widget"
 
 export default function Hero() {
   return (
-    <section className="hero-bg relative min-h-screen md:min-h-[90vh] flex items-center justify-center pt-12 md:pt-0">
+    <section
+      id="home"
+      className="hero-bg relative min-h-screen md:min-h-[90vh] flex items-center justify-center pt-12 md:pt-0"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col items-center justify-center text-center space-y-6 md:space-y-8">
           {/* Tagline */}
           <p className="text-sm md:text-base text-foreground/70 font-medium">
-            Your next destination is just a click away.
+            Your IATA certified Travel Agency in Algeria.
           </p>
 
           {/* Main Headline */}
@@ -19,8 +22,8 @@ export default function Hero() {
 
           {/* Subheading */}
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl">
-            Discover the freedom of seamless travel with an certified travel agency in Algeria.
-Comfort, convenience, and confidence in every journey.
+            Discover the freedom of seamless travel with a trusted, certified partner.
+            Comfort, convenience, and confidence in every journey.
           </p>
 
           {/* Search Bar */}
