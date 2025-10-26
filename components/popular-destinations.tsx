@@ -49,8 +49,7 @@ export default function PopularDestinations() {
             Popular Destinations
           </h2>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto">
-            Experience the romance of the Eiffel Tower, historic streets, and exquisite cuisine Escape to tropical bliss
-            with pristine
+            Experience the world’s most inspiring cities with a travel partner. Whether you’re exploring Paris, relaxing in Dubai, or unwinding in Istanbul — we’ll make every moment effortless.
           </p>
         </div>
 
