@@ -50,7 +50,10 @@ const packages: UmrahPackage[] = [
 
 export default function UmrahPackages() {
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-background">
+    <section
+      id="umrah-packages"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-background"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12 md:mb-16 space-y-4">

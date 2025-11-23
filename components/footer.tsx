@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Facebook, Instagram } from "lucide-react"
 
 export default function Footer() {
@@ -33,19 +34,23 @@ export default function Footer() {
               <p className="text-sm font-medium">Follow us on</p>
               <div className="flex gap-3">
                 <a
-                  href="#"
+                  href="https://www.facebook.com/revolution.travel31/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-2 bg-primary-foreground/10 rounded hover:bg-primary-foreground/20 transition-colors"
                 >
                   <Facebook size={18} />
                 </a>
                 <a
-                  href="#"
+                  href="https://www.instagram.com/revolution.travel31"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-2 bg-primary-foreground/10 rounded hover:bg-primary-foreground/20 transition-colors"
                 >
                   <Instagram size={18} />
                 </a>
               </div>
-            </div>
+          </div>
           </div>
 
           {/* Navigation */}
@@ -53,19 +58,19 @@ export default function Footer() {
             <h4 className="font-semibold text-base md:text-lg">Navigation</h4>
             <ul className="space-y-2 text-sm md:text-base text-primary-foreground/70">
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#home" className="hover:text-primary-foreground transition-colors">
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#umrah-packages" className="hover:text-primary-foreground transition-colors">
                   Umrah
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#popular-destinations" className="hover:text-primary-foreground transition-colors">
                   Destinations
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -75,29 +80,29 @@ export default function Footer() {
             <h4 className="font-semibold text-base md:text-lg">Top Destinations</h4>
             <ul className="space-y-2 text-sm md:text-base text-primary-foreground/70">
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#popular-destinations" className="hover:text-primary-foreground transition-colors">
                   Qatar
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#popular-destinations" className="hover:text-primary-foreground transition-colors">
                   Turkey
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#popular-destinations" className="hover:text-primary-foreground transition-colors">
                   Saudi Arabia
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#popular-destinations" className="hover:text-primary-foreground transition-colors">
                   UAE
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#popular-destinations" className="hover:text-primary-foreground transition-colors">
                   United States
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -107,14 +112,14 @@ export default function Footer() {
             <h4 className="font-semibold text-base md:text-lg">Help & Services</h4>
             <ul className="space-y-2 text-sm md:text-base text-primary-foreground/70">
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="mailto:res@revolutionstraveldz.com" className="hover:text-primary-foreground transition-colors">
                   Customer Support
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary-foreground transition-colors">
+                <Link href="/#home" className="hover:text-primary-foreground transition-colors">
                   Signup
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -124,12 +129,12 @@ export default function Footer() {
         <div className="border-t border-primary-foreground/20 pt-8 md:pt-12 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/70">
           <p>©2025 Revolution Travel</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-primary-foreground transition-colors">
-              Terms & Condition
-            </a>
-            <a href="#" className="hover:text-primary-foreground transition-colors">
+            <Link href="/terms" className="hover:text-primary-foreground transition-colors">
+              Terms & Conditions
+            </Link>
+            <Link href="/privacy" className="hover:text-primary-foreground transition-colors">
               Privacy Policy
-            </a>
+            </Link>
           </div>
         </div>
       </div>
